@@ -133,17 +133,17 @@ Use `this.setState()` and `this.state` for real-time state that syncs to all con
 Expose agent methods as typed RPC that your client can call directly:
 
 ```ts
-import { callable } from "agents";
+import { callable } from 'agents';
 
 export class ChatAgent extends AIChatAgent<Env> {
-  @callable()
-  async getStats() {
-    return { messageCount: this.messages.length };
-  }
+    @callable()
+    async getStats() {
+        return { messageCount: this.messages.length };
+    }
 }
 
 // Client-side:
-const stats = await agent.call("getStats");
+const stats = await agent.call('getStats');
 ```
 
 See [Callable methods](https://developers.cloudflare.com/agents/api-reference/callable-methods/).
@@ -181,12 +181,12 @@ npm install @ai-sdk/openai
 
 ```ts
 // In server.ts, replace the model:
-import { openai } from "@ai-sdk/openai";
+import { openai } from '@ai-sdk/openai';
 
 // Inside onChatMessage:
 const result = streamText({
-  model: openai("gpt-5.2")
-  // ...
+    model: openai('gpt-5.2')
+    // ...
 });
 ```
 
@@ -203,11 +203,11 @@ npm install @ai-sdk/anthropic
 ```
 
 ```ts
-import { anthropic } from "@ai-sdk/anthropic";
+import { anthropic } from '@ai-sdk/anthropic';
 
 const result = streamText({
-  model: anthropic("claude-sonnet-4-20250514")
-  // ...
+    model: anthropic('claude-sonnet-4-20250514')
+    // ...
 });
 ```
 
